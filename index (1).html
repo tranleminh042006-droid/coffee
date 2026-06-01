@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YŪGEN KISSA — 幽玄喫茶</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@200;300;400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Zen+Kaku+Gothic+New:wght@300;400&display=swap"
+    rel="stylesheet" />
+
+  <!-- Three.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- GSAP + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <!-- Lenis smooth scroll -->
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.33/dist/lenis.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ░░ PRELOADER ░░ -->
+  <div id="preloader">
+    <div class="preloader-inner">
+      <svg class="enso" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle class="enso-circle" cx="60" cy="60" r="50" stroke="var(--gold)" stroke-width="1.5"
+          stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314" />
+      </svg>
+      <div class="preloader-text">
+        <span class="pre-ja">幽玄喫茶</span>
+        <span class="pre-en">YŪGEN KISSA</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ░░ CURSOR ░░ -->
+  <div id="cursor"></div>
+  <div id="cursor-follower"></div>
+
+  <!-- ░░ NAV ░░ -->
+  <nav id="nav">
+    <div class="nav-logo">
+      <span class="logo-ja">幽玄</span>
+      <span class="logo-sep">·</span>
+      <span class="logo-en">YŪGEN</span>
+    </div>
+    <div class="nav-links">
+      <a href="#menu" class="nav-link">Menu</a>
+      <a href="#space" class="nav-link">Không Gian</a>
+      <a href="#booking" class="nav-link">Đặt Bàn</a>
+    </div>
+    <div class="nav-time" id="nav-time"></div>
+  </nav>
+
+  <!-- ░░ THREE.JS CANVAS ░░ -->
+  <canvas id="three-canvas"></canvas>
+
+  <!-- ░░ HERO SECTION ░░ -->
+  <section id="hero">
+    <div class="hero-bg-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span class="eyebrow-line"></span>
+        <span>Tokyo · 東京 · 2024</span>
+        <span class="eyebrow-line"></span>
+      </div>
+      <h1 class="hero-title">
+        <span class="hero-line" data-text="YŪGEN">YŪGEN</span>
+        <span class="hero-line-ja">幽玄喫茶</span>
+        <span class="hero-line hero-line-sub" data-text="KISSA">KISSA</span>
+      </h1>
+      <p class="hero-tagline">Nơi Khoảnh Khắc Trở Thành Vĩnh Cửu</p>
+      <a href="#menu" class="cta-btn">
+        <span class="cta-text">Khám Phá Thực Đơn</span>
+        <span class="cta-icon">↓</span>
+      </a>
+    </div>
+    <div class="hero-scroll-hint">
+      <span>Cuộn xuống</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ░░ INTRO SECTION ░░ -->
+  <section id="intro">
+    <div class="intro-inner">
+      <div class="intro-number">01</div>
+      <div class="intro-text-block">
+        <p class="intro-jp">「幽玄」— Yūgen</p>
+        <h2 class="intro-heading split-text">
+          Cảm giác sâu thẳm về<br />vẻ đẹp u uẩn của vũ trụ
+        </h2>
+        <p class="intro-body">
+          Giữa lòng Shinjuku, nơi ánh đèn neon phản chiếu trên mặt đường ướt,
+          YŪGEN KISSA ra đời từ triết lý <em>wabi-sabi</em> — tìm kiếm vẻ đẹp
+          trong sự không hoàn hảo, sự thoáng qua và sự giản dị.
+        </p>
+        <p class="intro-body">
+          Mỗi tách cà phê là một bài thơ haiku — ba nốt hương, một khoảnh khắc,
+          vô số cảm xúc.
+        </p>
+        <div class="intro-divider">
+          <span>—</span>
+          <span class="intro-kanji">静寂</span>
+          <span>—</span>
+        </div>
+      </div>
+      <div class="intro-visual">
+        <div class="intro-img-wrap">
+          <div class="intro-img-placeholder" id="intro-img">
+            <div class="img-shimmer"></div>
+            <span class="img-label">Interior · 内装</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ SIGNATURE MENU SECTION ░░ -->
+  <section id="menu">
+    <div class="menu-header">
+      <div class="section-number">02</div>
+      <h2 class="section-title">Thực Đơn <em>Signature</em></h2>
+      <p class="section-subtitle">Bộ Sưu Tập Đặc Trưng · シグネチャーコレクション</p>
+    </div>
+
+    <div class="menu-grid">
+
+      <div class="menu-card" data-item="charcoal">
+        <div class="card-glass">
+          <div class="card-img-wrap">
+            <div class="card-img-placeholder charcoal-img">
+              <div class="drink-visual charcoal-visual">
+                <div class="drink-layer layer-1"></div>
+                <div class="drink-layer layer-2"></div>
+                <div class="drink-smoke"></div>
+              </div>
+            </div>
+          </div>
+          <div class="card-content">
+            <div class="card-tag">No. 01</div>
+            <h3 class="card-name">Kuro Charcoal<br /><em>Latte</em></h3>
+            <p class="card-desc">Than hoạt tính Binchotan · Sữa yến mạch · Espresso đơn</p>
+            <div class="card-footer">
+              <span class="card-price">¥780</span>
+              <span class="card-note">黒炭ラテ</span>
+            </div>
+          </div>
+          <div class="card-glow"></div>
+        </div>
+      </div>
+
+      <div class="menu-card featured" data-item="matcha">
+        <div class="card-glass">
+          <div class="card-img-wrap">
+            <div class="card-img-placeholder matcha-img">
+              <div class="drink-visual matcha-visual">
+                <div class="drink-layer layer-1"></div>
+                <div class="drink-layer layer-2"></div>
+                <div class="foam-top"></div>
+              </div>
+            </div>
+          </div>
+          <div class="card-badge">Signature</div>
+          <div class="card-content">
+            <div class="card-tag">No. 02</div>
+            <h3 class="card-name">Matcha<br /><em>Kōhī</em></h3>
+            <p class="card-desc">Matcha Uji thượng hạng · Espresso đậm · Mật hoa anh đào</p>
+            <div class="card-footer">
+              <span class="card-price">¥920</span>
+              <span class="card-note">抹茶珈琲</span>
+            </div>
+          </div>
+          <div class="card-glow"></div>
+        </div>
+      </div>
+
+      <div class="menu-card" data-item="yuzu">
+        <div class="card-glass">
+          <div class="card-img-wrap">
+            <div class="card-img-placeholder yuzu-img">
+              <div class="drink-visual yuzu-visual">
+                <div class="drink-layer layer-1"></div>
+                <div class="drink-layer layer-2"></div>
+                <div class="ice-cubes">
+                  <div class="ice"></div>
+                  <div class="ice"></div>
+                  <div class="ice"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card-content">
+            <div class="card-tag">No. 03</div>
+            <h3 class="card-name">Yuzu Smoked<br /><em>Cold Brew</em></h3>
+            <p class="card-desc">Cold brew 24h · Vỏ Yuzu hun khói · Syrup gừng</p>
+            <div class="card-footer">
+              <span class="card-price">¥850</span>
+              <span class="card-note">柚子コールドブリュー</span>
+            </div>
+          </div>
+          <div class="card-glow"></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ░░ SPACE SECTION ░░ -->
+  <section id="space">
+    <div class="space-header">
+      <div class="section-number">03</div>
+      <h2 class="section-title">Không Gian</h2>
+      <p class="section-subtitle">空間 · Kūkan</p>
+    </div>
+    <div class="space-gallery">
+      <div class="space-item space-item-large">
+        <div class="space-img-wrap parallax-img" data-speed="0.3">
+          <div class="space-img-placeholder space-img-1">
+            <div class="space-overlay"></div>
+            <div class="space-caption">
+              <span>Góc Thiền · 禅の角</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="space-item space-item-small">
+        <div class="space-img-wrap parallax-img" data-speed="0.5">
+          <div class="space-img-placeholder space-img-2">
+            <div class="space-overlay"></div>
+            <div class="space-caption">
+              <span>Quầy Pha Chế · バーカウンター</span>
+            </div>
+          </div>
+        </div>
+        <div class="space-text-block">
+          <p>Không gian được thiết kế theo nguyên tắc <em>Ma</em> (間) — khoảng lặng giữa các vật thể. Mỗi chi tiết đều
+            có ý nghĩa. Mỗi khoảng trống đều kể một câu chuyện.</p>
+          <p>Ánh sáng từ đèn Washi lọc qua giấy thủ công Nhật, tạo nên bầu không khí ấm áp như hoàng hôn Tokyo.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="space-stats">
+      <div class="stat-item">
+        <span class="stat-num" data-target="24">0</span>
+        <span class="stat-unit">席</span>
+        <span class="stat-label">Chỗ ngồi</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num" data-target="7">0</span>
+        <span class="stat-unit">F</span>
+        <span class="stat-label">Tầng cao</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num" data-target="360">0</span>
+        <span class="stat-unit">°</span>
+        <span class="stat-label">View Tokyo</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ BOOKING SECTION ░░ -->
+  <section id="booking">
+    <div class="booking-inner">
+      <div class="booking-left">
+        <div class="section-number">04</div>
+        <h2 class="section-title">Đặt Bàn</h2>
+        <p class="section-subtitle">予約 · Yoyaku</p>
+        <div class="booking-info">
+          <div class="info-item">
+            <span class="info-icon">⏱</span>
+            <div>
+              <strong>Giờ Mở Cửa</strong>
+              <span>Thứ 3 – Chủ Nhật · 14:00 – 23:00</span>
+            </div>
+          </div>
+          <div class="info-item">
+            <span class="info-icon">📍</span>
+            <div>
+              <strong>Địa Chỉ</strong>
+              <span>Shinjuku, Tokyo · 新宿区</span>
+            </div>
+          </div>
+          <div class="info-item">
+            <span class="info-icon">✦</span>
+            <div>
+              <strong>Lưu Ý</strong>
+              <span>Đặt bàn trước ít nhất 24 tiếng</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="booking-right">
+        <div class="booking-form-wrap">
+          <div class="form-group">
+            <label class="form-label">Họ & Tên · お名前</label>
+            <input type="text" class="form-input" placeholder="Nguyễn Văn A" id="f-name" />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Ngày · 日付</label>
+              <input type="date" class="form-input" id="f-date" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Giờ · 時間</label>
+              <select class="form-input form-select" id="f-time">
+                <option value="">Chọn giờ</option>
+                <option>14:00</option>
+                <option>15:00</option>
+                <option>16:00</option>
+                <option>17:00</option>
+                <option>18:00</option>
+                <option>19:00</option>
+                <option>20:00</option>
+                <option>21:00</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Số Khách · 人数</label>
+            <div class="guest-counter">
+              <button class="counter-btn" id="minus">−</button>
+              <span class="counter-val" id="guest-count">2</span>
+              <button class="counter-btn" id="plus">+</button>
+              <span class="counter-label">khách</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Ghi Chú · メモ</label>
+            <textarea class="form-input form-textarea" placeholder="Dịp đặc biệt, yêu cầu riêng..."
+              id="f-note"></textarea>
+          </div>
+          <button class="submit-btn" id="submit-btn">
+            <span class="submit-text">Xác Nhận Đặt Bàn</span>
+            <span class="submit-ja">予約を確定する</span>
+          </button>
+          <div class="form-success" id="form-success">
+            <span class="success-icon">✦</span>
+            <span>Cảm ơn bạn. Chúng tôi sẽ liên hệ trong 24h.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ FOOTER ░░ -->
+  <footer id="footer">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <span class="footer-kanji">幽玄喫茶</span>
+        <span class="footer-name">YŪGEN KISSA</span>
+      </div>
+      <div class="footer-map">
+        <div class="map-placeholder">
+          <div class="map-grid"></div>
+          <div class="map-pin">
+            <div class="pin-dot"></div>
+            <div class="pin-pulse"></div>
+          </div>
+          <span class="map-label">Shinjuku · 新宿</span>
+        </div>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Menu</h4>
+          <a href="#">Kuro Charcoal Latte</a>
+          <a href="#">Matcha Kōhī</a>
+          <a href="#">Yuzu Cold Brew</a>
+          <a href="#">Thực Đơn Đầy Đủ</a>
+        </div>
+        <div class="footer-col">
+          <h4>Liên Hệ</h4>
+          <a href="#">yugen@kissa.jp</a>
+          <a href="#">+81 3-0000-0000</a>
+          <a href="#">Instagram</a>
+          <a href="#">X · Twitter</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 YŪGEN KISSA · 幽玄喫茶</span>
+      <span class="footer-haiku">一期一会 · Ichi-go ichi-e</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
